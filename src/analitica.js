@@ -1,6 +1,7 @@
 //const {ventas} = require ("./datos")
 
 const { ventas } = require("./datos");
+const { catalogo } = require("./catalogo")
 
 
 //calcula el total de una venta (objeto)
@@ -65,6 +66,14 @@ function ticketPromedio(ventas){
     return totalVentas
 }
 
+
+//normalizo las palabras
+function normalizar(palabra){
+
+     //normalizo cualquier palabra, quito espacios sobrantes, las pongo en miniscula,pongo las tildes como caracter y despues borro todos los caracteres extraños
+     return palabra.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+}
+
 //calcula el total de las ventasPorCiudad
 function ventasPorCiudad (ventas, ciudad){
     // Venta total de la ciudad que es igual al parametro
@@ -79,13 +88,6 @@ function ventasPorCiudad (ventas, ciudad){
     }
 
     return totalciudad
-}
-
-//normalizo las palabras
-function normalizar(palabra){
-
-     //normalizo cualquier palabra, quito espacios sobrantes, las pongo en miniscula,pongo las tildes como caracter y despues borro todos los caracteres extraños
-     return palabra.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
 }
 
 //calcular con metodos totalVendidoM
@@ -324,6 +326,115 @@ function clientesRecurrentesMap (ventas){
 //console.log(clientesRecurrentesMap(ventas));
 
 
- 
+//funcion comboRegalo(catalogo,valor) 
+function comboRegalo(catalogo,valor){
+    for(let i = 0; i < catalogo.length; i++){
+        for(let j = i + 1; j <catalogo.length; j++){
+            const suma = catalogo[i].precio + catalogo[j].precio
+            if( suma === valor){
+                return [
+                    catalogo[i], catalogo[j], {total : suma}
+                ]
+            }
+        }
+    }
+    return null
+}
+//console.log(comboRegalo(catalogo,1000))
 
-module.exports = {valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticketPromedio, ventasPorCiudad, normalizar,totalVendidoM, unidadesVendidasM, ventasPorCiudadM, totalPorCiudad, unidadesPorProducto, topProductosPorValor, valoresCiudadFormateado, valoresProductosFormateados, ventasDelDia,primeraVenta, clientesRecurrentes, totalCiudadCadena, totalCiudadUnaPasada, clientesRecurrentesSet, clientesRecurrentesMap}
+
+// Funcion productoEstrellaPorCiudad(ventas)
+function productoEstrellaPorCiudad(ventas) {
+
+    // Map principal donde guardo cada ciudad y sus productos
+    const ciudades = new Map();
+
+    // Recorro todas las ventas para contar los productos por ciudad
+    for (const venta of ventas) {
+
+        // Normalizo la ciudad para evitar diferencias en los nombres
+        const ciudad = normalizar(venta.ciudad);
+
+        // Si la ciudad no existe, le creo un Map vacío para sus productos
+        if (!ciudades.has(ciudad)) {
+            ciudades.set(ciudad, new Map());
+        }
+
+        // Recupero el Map de productos de la ciudad actual
+        const todosLosProductos = ciudades.get(ciudad);
+
+        // Obtengo el producto de cada venta
+        const producto = venta.producto;
+
+        // Si el producto existe, aumento su contador en 1
+        if (todosLosProductos.has(producto)) {
+            //guardo en cantidadProducto el valor de la clave producto, y su valor es la cantidad de veces que aparece en esa ciudad
+            const cantidadProducto = todosLosProductos.get(producto);
+            todosLosProductos.set(producto, cantidadProducto + 1);
+
+        } else {
+            // Si es nuevo, lo guardo con una aparicion
+            todosLosProductos.set(producto, 1);
+        }
+    }
+
+    // Objeto donde guardo el producto estrella de cada ciudad
+    const productosEstrellas = {};
+
+    // Recorro cada ciudad y su Map de productos
+    for (const [ciudad, todosLosProductos] of ciudades) {
+
+        // Variables donde voy a meter el producto con más apariciones
+        let productoGanador = null;
+        let maxCantidad = 0;
+
+        // Recorro cada producto y su cantidad de apariciones
+        for (const [producto, cantidad] of todosLosProductos) {
+
+            // Si encuentro una cantidad mayor a maxcantidad, actualizo las dos variables 
+            if (cantidad > maxCantidad) {
+                maxCantidad = cantidad;
+                productoGanador = producto;
+            }
+        }
+
+        // Guardo el producto ganador y su cantidad en cada ciudad
+        productosEstrellas[ciudad] = {
+            producto: productoGanador,
+            cantidad: maxCantidad
+        };
+    }
+
+    // Devuelvo los productos estrella de todas las ciudades
+    return productosEstrellas;
+}
+//console.table(productoEstrellaPorCiudad(ventas))
+
+
+//funcion primerClienteUnico(ventas)
+function primerClienteUnico(ventas){
+    const conteos = new Map()
+
+    for(const venta of ventas){
+        const cliente = venta.cliente
+
+        if(conteos.has(cliente)){
+            const cantidad = conteos.get(cliente)
+            conteos.set(cliente, cantidad + 1)
+        }
+        else{
+            conteos.set(cliente,1)
+        }
+    }
+    for(const [cliente] of conteos){
+        const recurrencia = conteos.get(cliente)
+
+        if(recurrencia === 1) return cliente
+    }
+    return null
+}
+
+console.log(primerClienteUnico(ventas))
+console.log(primerClienteUnico([]))
+
+module.exports = {valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticketPromedio, ventasPorCiudad, normalizar,totalVendidoM, unidadesVendidasM, ventasPorCiudadM, totalPorCiudad, unidadesPorProducto, topProductosPorValor, valoresCiudadFormateado, valoresProductosFormateados, ventasDelDia,primeraVenta, clientesRecurrentes, totalCiudadCadena, totalCiudadUnaPasada, clientesRecurrentesSet, clientesRecurrentesMap, productoEstrellaPorCiudad,primerClienteUnico}
