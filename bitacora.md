@@ -373,3 +373,89 @@ Decidí conservar **`totalCiudadUnaPasada()`** para el motor porque las dos vers
 
 Recomendacion : puedes probar escribiendo el codigo en ingles, para mejorar y acostumbrarse al lenguaje 
 
+### MiniReto 9 — Optimización de clientes recurrentes
+
+**1. Entender el problema**
+
+- **Entrada:** Un arreglo de ventas donde cada registro tiene un identificador de cliente.
+- **Salida:** Un arreglo con los clientes que realizaron dos o más compras, sin repetir identificadores.
+- **Restricciones:** No modificar las ventas originales y obtener los mismos resultados que la función anterior.
+- **Objetivo:** Optimizar el reporte de clientes recurrentes para procesar 100.000 ventas en menos de un segundo.
+
+**2. Ejemplos y casos borde**
+
+Probé diferentes situaciones para definir el comportamiento de las funciones:
+
+- Arreglo vacío → `[]`.
+- Clientes que compraron una sola vez → `[]`.
+- Un cliente que compró tres veces → su identificador aparece una sola vez.
+- Clientes recurrentes mezclados con clientes que compraron una vez → solamente devuelvo los recurrentes.
+
+Con los datos originales de Café Origen, el resultado esperado es `["C01", "C02", "C03"]`.
+
+**3. Fuerza bruta**
+
+En el MiniReto 6 había implementado `clientesRecurrentes()` utilizando dos ciclos `for` anidados. El primero selecciona una venta y el segundo la compara con las siguientes.
+
+Esta solución funciona, pero realiza demasiadas comparaciones cuando aumentan los registros. Sus comparaciones tienen complejidad O(n²), y `includes()` también puede agregar trabajo al buscar clientes en el arreglo de recurrentes.
+
+**4. Optimizar**
+
+Decidí utilizar `Set` y `Map` para evitar las comparaciones repetidas.
+
+- Con `Set` puedo guardar los clientes que ya encontré y comprobar rápidamente si vuelven a aparecer.
+- Con `Map` puedo guardar el identificador de cada cliente junto con su cantidad de compras.
+
+La idea fue utilizar estructuras que permitan consultas rápidas, en lugar de comparar cada venta con las demás.
+
+**5. Implementar**
+
+Implementé dos alternativas:
+
+- **`clientesRecurrentesSet()`:** recorro las ventas una vez y utilizo dos Sets. Uno guarda los clientes vistos y el otro los recurrentes. Al final convierto el Set de recurrentes en un arreglo usando el operador de propagación `...`.
+- **`comprasPorCliente()`:** utilizo un Map para contar las compras de cada cliente mediante `has()`, `get()` y `set()`.
+- **`clientesRecurrentesMap()`:** recorro el Map utilizando desestructuración para obtener el cliente y su cantidad de compras. Si tiene dos o más, lo agrego al arreglo de recurrentes.
+
+Las nuevas versiones tienen complejidad temporal esperada O(n), porque las operaciones de búsqueda de Set y Map suelen ser O(1) en promedio.
+
+**6. Probar**
+
+Primero comparé las tres versiones utilizando las 12 ventas originales. Todas devolvieron:
+
+`["C01", "C02", "C03"]`
+
+Después generé 5.000 ventas y comparé los resultados ordenados utilizando `sort()` y `JSON.stringify()`.
+
+Las dos comparaciones devolvieron `true`, confirmando que las versiones con Set y Map encontraron los mismos clientes que la original.
+
+### Mediciones de rendimiento
+
+Utilicé `console.time()` y `console.timeEnd()` para medir las funciones con el mismo conjunto de ventas en cada prueba.
+
+| Función | 1.000 ventas | 10.000 ventas | 100.000 ventas |
+|---|---:|---:|---:|
+| Original | 5,896 ms | 124,167 ms | No ejecutada |
+| Set | 0,654 ms | 0,900 ms | 19,560 ms |
+| Map | 0,152 ms | 1,604 ms | 9,118 ms |
+
+No ejecuté la versión original con 100.000 ventas en esta prueba porque ya había comprobado anteriormente que podía tardar demasiado.
+
+Los tiempos pueden variar entre ejecuciones, pero estas mediciones muestran que las dos versiones optimizadas fueron mucho más rápidas con los datos utilizados.
+
+### Tiempo y memoria
+
+La versión original realiza comparaciones O(n²) y utiliza hasta O(n) de memoria adicional para guardar los recurrentes.
+
+Las versiones con Set y Map tienen tiempo esperado O(n) y espacio O(n) en el peor caso, porque guardan información de los clientes. Si aumenta la cantidad de clientes diferentes, también puede aumentar la memoria utilizada.
+
+Aunque necesitan almacenar información adicional, evitan volver a comparar todas las ventas. Por eso utilizo memoria para reducir considerablemente el tiempo de ejecución.
+
+### Conclusión
+
+Conseguí que las versiones con Set y Map procesaran 100.000 ventas en menos de un segundo, cumpliendo el requisito del marketplace en las pruebas realizadas.
+
+También comprobé que las tres versiones devuelven los mismos clientes recurrentes.
+
+La principal mejora fue reemplazar las comparaciones repetidas por búsquedas rápidas utilizando Set y Map.
+
+**Dónde comprobarlo:** Las funciones están en `src/analitica.js` y las pruebas en `src/pruebaRecurrentes.js`. Desde la raíz del repositorio puedo ejecutar `node src/pruebaRecurrentes.js`.
