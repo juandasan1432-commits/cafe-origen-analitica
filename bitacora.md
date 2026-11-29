@@ -372,3 +372,4 @@ Decidí conservar **`totalCiudadUnaPasada()`** para el motor porque las dos vers
 **Buen informe**, con informacion clara y opurtuna, me queda claro que es el proyecto, como se ejecuta y como se esta mejorando el rendimiento de complejidad temporal y espacial.
 
 Recomendacion : puedes probar escribiendo el codigo en ingles, para mejorar y acostumbrarse al lenguaje 
+

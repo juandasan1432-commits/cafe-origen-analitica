@@ -229,6 +229,8 @@ function valoresCiudadFormateado (ventas) {
 
     return recurrentes;
 }
+//console.log(clientesRecurrentes(ventas));
+
 
 
 //funcion totalCiudadCadena 
@@ -272,6 +274,56 @@ function totalCiudadUnaPasada(ventas, ciudad){
 }
 //console.log("medellin", totalCiudadUnaPasada(ventas,"medellin"));
 
+//funcion clientesRecurrentesSet
+function clientesRecurrentesSet (ventas){
+    const vistos = new Set()
+    const recurrentes = new Set()
+
+    for(const venta of ventas){
+        const clientes = venta.cliente
+        if (vistos.has(clientes)){
+            recurrentes.add(clientes)
+        }
+        vistos.add(clientes)
+    }
+    const resultado = [...recurrentes]
+    return resultado
+}
+//console.log(clientesRecurrentesSet(ventas));
+
+//funcion comprasPorCliente
+function comprasPorCliente (ventas){
+    const compras = new Map()
+
+    for(const venta of ventas){
+        const cliente = venta.cliente
+        if(compras.has(cliente)){
+            const cantidad = compras.get(cliente)
+            compras.set(cliente, cantidad + 1 )
+        }
+        else {
+            compras.set(cliente, 1)
+        }
+    }
+    return compras
+}
+//console.log(comprasPorCliente(ventas));
+
+//funcion clientesRecurrentesMap
+function clientesRecurrentesMap (ventas){
+    const compras = comprasPorCliente(ventas)
+    const recurrentes = []
+
+    for(const [cliente,cantidad] of compras){
+        if(cantidad >= 2){
+            recurrentes.push(cliente)
+        }
+    }
+    return recurrentes
+}
+//console.log(clientesRecurrentesMap(ventas));
+
+
  
 
-module.exports = {valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticketPromedio, ventasPorCiudad, normalizar,totalVendidoM, unidadesVendidasM, ventasPorCiudadM, totalPorCiudad, unidadesPorProducto, topProductosPorValor, valoresCiudadFormateado, valoresProductosFormateados, ventasDelDia,primeraVenta, clientesRecurrentes, totalCiudadCadena, totalCiudadUnaPasada}
+module.exports = {valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticketPromedio, ventasPorCiudad, normalizar,totalVendidoM, unidadesVendidasM, ventasPorCiudadM, totalPorCiudad, unidadesPorProducto, topProductosPorValor, valoresCiudadFormateado, valoresProductosFormateados, ventasDelDia,primeraVenta, clientesRecurrentes, totalCiudadCadena, totalCiudadUnaPasada, clientesRecurrentesSet, clientesRecurrentesMap}
