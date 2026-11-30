@@ -507,3 +507,163 @@ Recorrí el Map en orden de inserción para encontrar el primer cliente con una 
 Aprendí a utilizar Map para buscar complementos, contar frecuencias y organizar datos por ciudad. También practiqué Map anidados, desestructuración y reglas de desempate.
 
 Comprobé que estas soluciones permiten trabajar con recorridos lineales, utilizando memoria adicional para facilitar las búsquedas.
+
+
+## MiniReto 11 — La mejor racha y el presupuesto exacto
+
+### 1. Objetivo
+
+En este reto implementé dos técnicas: **ventana deslizante** y **dos punteros**.
+
+El objetivo fue encontrar los 7 días consecutivos con mayores ventas y seleccionar dos productos cuya suma se acerque lo máximo posible a un presupuesto sin superarlo.
+
+### 2. Mejor semana por fuerza bruta
+
+Implementé `mejorSemanaBruta(dias, k)` utilizando dos ciclos `for`.
+
+El primer ciclo recorre las posibles posiciones de inicio de una semana y el segundo suma los `k` días consecutivos desde esa posición.
+
+Utilicé `-Infinity` para inicializar el máximo y guardé el índice de inicio cada vez que encontré una suma mayor.
+
+**Resultado con septiembre:**
+
+| Dato | Resultado |
+|---|---|
+| Total máximo | 3670 (miles de pesos) |
+| Total en COP | $3.670.000 |
+| Día de inicio | 24 |
+| Día final | 30 |
+
+**Complejidad:** O(n × k) en tiempo y O(1) en espacio adicional.
+
+### 3. Mejor semana con ventana deslizante
+
+Implementé `mejorSemana(dias, k)` para evitar sumar nuevamente todos los días de cada semana.
+
+Primero sumé los `k` días iniciales. Después recorrí el resto del arreglo, restando el día que salía de la ventana y sumando el nuevo día que entraba.
+
+Utilicé `dias[j - k]` para identificar el día que salía y `dias[j]` para obtener el que entraba.
+
+También guardé el mayor total y el índice inicial de la mejor semana.
+
+#### Traza de las tres primeras ventanas
+
+**Ventana 1 — Días 1 al 7**
+
+`[320, 410, 280, 390, 510, 620, 700]`
+
+Sumé los siete valores desde cero.
+
+**Total: 3230**
+
+**Ventana 2 — Días 2 al 8**
+
+`320 [410, 280, 390, 510, 620, 700, 300]`
+
+Salió 320 y entró 300.
+
+**Cálculo:** 3230 − 320 + 300 = **3210**
+
+**Ventana 3 — Días 3 al 9**
+
+`320, 410 [280, 390, 510, 620, 700, 300, 290]`
+
+Salió 410 y entró 290.
+
+**Cálculo:** 3210 − 410 + 290 = **3090**
+
+| Ventana | Días | Sale | Entra | Total |
+|---|---|---:|---:|---:|
+| 1 | 1–7 | — | — | 3230 |
+| 2 | 2–8 | 320 | 300 | 3210 |
+| 3 | 3–9 | 410 | 290 | 3090 |
+
+La ventana deslizante obtuvo el mismo resultado que fuerza bruta: **$3.670.000, comenzando el día 24**.
+
+**Complejidad:** O(n) en tiempo y O(1) en espacio adicional.
+
+### 4. Pruebas y comparación de rendimiento
+
+Realicé las pruebas en `verificar.js` para mantener separadas las funciones de su validación.
+
+Primero comparé los resultados con los 30 días de septiembre utilizando `JSON.stringify()` y `===`. La comparación devolvió `true`.
+
+Después generé un arreglo de **100.000 días aleatorios**, con valores entre 100 y 1000, utilizando `Math.random()`, `Math.floor()` y `push()`.
+
+Ejecuté ambas funciones con el mismo arreglo y medí sus tiempos utilizando `console.time()` y `console.timeEnd()`.
+
+**Resultados obtenidos:**
+
+| Función | Prueba 1 | Prueba 2 |
+|---|---:|---:|
+| Fuerza bruta | 2.134 ms | 2.152 ms |
+| Ventana deslizante | 0.993 ms | 0.722 ms |
+| ¿Resultados iguales? | true | true |
+
+En ambas pruebas la ventana deslizante fue más rápida. Comprobé que evita realizar nuevamente las sumas de los días que permanecen dentro de la ventana.
+
+### 5. Dos punteros — `parMasCercano()`
+
+Implementé `parMasCercano(precios, presupuesto)` para encontrar dos productos cuya suma fuera la mayor posible sin superar el presupuesto.
+
+Primero creé una copia del catálogo y lo ordené de menor a mayor utilizando `.sort()` y la propiedad `precio`.
+
+Después utilicé dos punteros: `izquierda` desde el primer producto y `derecha` desde el último.
+
+Si la suma superaba el presupuesto, disminuía `derecha` para buscar un producto más barato. Si la suma era válida, la comparaba con la mejor encontrada y aumentaba `izquierda` para intentar mejorarla.
+
+Guardé la mejor pareja y su suma. Si no encontraba una combinación válida, devolvía `null`.
+
+#### Traza de los punteros — Presupuesto $100.000
+
+| Vuelta | Izquierda | Derecha | Suma | Decisión |
+|---|---:|---:|---:|---|
+| 1 | 0 | 7 | $138.000 | Supera → derecha-- |
+| 2 | 0 | 6 | $113.000 | Supera → derecha-- |
+| 3 | 0 | 5 | $97.000 | Guardo pareja → izquierda++ |
+| 4 | 1 | 5 | $105.000 | Supera → derecha-- |
+| 5 | 1 | 4 | $71.000 | No mejora → izquierda++ |
+| 6 | 2 | 4 | $80.000 | No mejora → izquierda++ |
+| 7 | 3 | 4 | $87.000 | No mejora → izquierda++ |
+
+Cuando ambos punteros llegaron al índice 4, el ciclo terminó porque ya no quedaban dos posiciones diferentes por comparar.
+
+**Mejor combinación encontrada:**
+
+Filtros de papel x100 ($18.000) + Origen Huila 1 kg ($79.000) = **$97.000**.
+
+La combinación quedó a $3.000 del presupuesto, sin superarlo.
+
+### 6. Pruebas de presupuesto
+
+| Presupuesto | Resultado | Total |
+|---|---|---:|
+| $100.000 | Filtros + Origen Huila 1 kg | $97.000 |
+| $140.000 | Origen Sierra 500 g + Prensa francesa | $140.000 |
+| $40.000 | Sin combinación válida | null |
+
+Las tres pruebas devolvieron los resultados esperados.
+
+Comprobé que la función no supera el presupuesto y devuelve `null` cuando no alcanza para comprar dos productos diferentes.
+
+### 7. Complejidad temporal y espacial
+
+| Función | Tiempo | Espacio |
+|---|---|---|
+| `mejorSemanaBruta()` | O(n × k) | O(1) |
+| `mejorSemana()` | O(n) | O(1) |
+| `parMasCercano()` | O(n log n) | O(n) |
+
+En fuerza bruta vuelvo a sumar cada bloque de `k` días. Si `k` es fijo, como los 7 días del ejercicio, su tiempo también es O(n), pero realiza más operaciones.
+
+En ventana deslizante calculo la primera suma y después actualizo cada ventana en tiempo constante, manteniendo un recorrido total O(n).
+
+En `parMasCercano()`, el ordenamiento cuesta O(n log n) y el recorrido de dos punteros cuesta O(n). La complejidad total queda en O(n log n). La copia del catálogo requiere O(n) de memoria adicional.
+
+### 8. Conclusión
+
+En este reto aprendí a utilizar la ventana deslizante para reutilizar resultados anteriores y no hacer cálculos repetidos.
+
+También aprendí a trabajar con dos punteros sobre arreglos ordenados, moviéndolos según el presupuesto para encontrar una combinación válida y cercana al límite.
+
+Comprobé los resultados con pruebas reales, comparé tiempos de ejecución, todas las pruebas estan en verificar.js
