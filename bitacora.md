@@ -459,3 +459,51 @@ También comprobé que las tres versiones devuelven los mismos clientes recurren
 La principal mejora fue reemplazar las comparaciones repetidas por búsquedas rápidas utilizando Set y Map.
 
 **Dónde comprobarlo:** Las funciones están en `src/analitica.js` y las pruebas en `src/pruebaRecurrentes.js`. Desde la raíz del repositorio puedo ejecutar `node src/pruebaRecurrentes.js`.
+
+
+### MiniReto 10 — Producto estrella por ciudad
+
+Implementé `productoEstrellaPorCiudad(ventas)` utilizando un Map principal para las ciudades y un Map interno para contar las apariciones de cada producto.
+
+**Traza y resultados con las 12 ventas:**
+
+| Ciudad | Producto estrella | Apariciones |
+|---|---|---:|
+| Medellín | Origen Huila 500 g | 2 |
+| Bogotá | Origen Nariño 250 g | 3 |
+| Cali | Prensa francesa | 1 |
+| Pereira | Origen Huila 500 g | 1 |
+
+Primero conté las apariciones de cada producto. Después recorrí los Map internos para seleccionar el producto con la frecuencia más alta.
+
+En Cali hubo un empate entre tres productos. Conservé Prensa francesa porque fue el primero registrado y utilicé la condición `cantidad > maxCantidad`.
+
+**Complejidad:** O(n) de tiempo esperado y O(n) de espacio adicional.
+
+### MiniReto 10 — Primer cliente único
+
+Implementé `primerClienteUnico(ventas)` usando un Map para contar cuántas veces aparece cada cliente.
+
+**Traza de búsqueda:**
+
+| Cliente | Apariciones | Decisión |
+|---|---:|---|
+| C01 | 3 | Continuar |
+| C02 | 2 | Continuar |
+| C03 | 2 | Continuar |
+| C04 | 1 | Devolver C04 |
+
+Recorrí el Map en orden de inserción para encontrar el primer cliente con una sola aparición.
+
+**Pruebas realizadas:**
+
+- Ventas originales: `C04`.
+- Arreglo vacío: `null`.
+
+**Complejidad:** O(n) de tiempo esperado y O(n) de espacio adicional.
+
+### Conclusión del MiniReto 10
+
+Aprendí a utilizar Map para buscar complementos, contar frecuencias y organizar datos por ciudad. También practiqué Map anidados, desestructuración y reglas de desempate.
+
+Comprobé que estas soluciones permiten trabajar con recorridos lineales, utilizando memoria adicional para facilitar las búsquedas.

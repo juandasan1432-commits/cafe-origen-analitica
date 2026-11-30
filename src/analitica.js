@@ -1,17 +1,17 @@
 //const {ventas} = require ("./datos")
 
-const { ventas } = require("./datos");
+const { ventas, ventasDiarias } = require("./datos");
 const { catalogo } = require("./catalogo")
 
 
 //calcula el total de una venta (objeto)
-function valorVenta (venta){
+function valorVenta(venta) {
     return venta.cantidad * venta.precio
 
 }
 
 // calcula el total de todas la ventas
-function totalVendido (ventas) {
+function totalVendido(ventas) {
     let total = 0;
 
     for (const venta of ventas) {
@@ -22,42 +22,42 @@ function totalVendido (ventas) {
 }
 
 //calcula las unidades vendidas
-function unidadesVendidas (ventas){
+function unidadesVendidas(ventas) {
     let vendidas = 0;
-     for (const venta of ventas){
+    for (const venta of ventas) {
         vendidas = vendidas + venta.cantidad
-     }
-     return vendidas
+    }
+    return vendidas
 }
 
 //calcula la venta mayor
-function ventaMayor (ventas){
+function ventaMayor(ventas) {
     let valor = 0
     let posicion = null
 
-    for (const venta of ventas){
+    for (const venta of ventas) {
 
-        if (valor === 0 || valorVenta(venta) > (valor)){
+        if (valor === 0 || valorVenta(venta) > (valor)) {
             valor = valorVenta(venta)
             posicion = venta
         }
     }
-    return {valor,posicion}
+    return { valor, posicion }
 }
 
 
 //calcula el ticket promedio
-function ticketPromedio(ventas){
+function ticketPromedio(ventas) {
     let totalVentas = 0;
     let ventasValidas = 0;
 
     for (const venta of ventas) {
-        if(venta.cantidad > 0){
-         totalVentas = totalVentas + valorVenta(venta)
-         ventasValidas ++ 
+        if (venta.cantidad > 0) {
+            totalVentas = totalVentas + valorVenta(venta)
+            ventasValidas++
         }
     }
-    if (ventasValidas === 0 ){
+    if (ventasValidas === 0) {
         return 0
     }
 
@@ -68,20 +68,20 @@ function ticketPromedio(ventas){
 
 
 //normalizo las palabras
-function normalizar(palabra){
+function normalizar(palabra) {
 
-     //normalizo cualquier palabra, quito espacios sobrantes, las pongo en miniscula,pongo las tildes como caracter y despues borro todos los caracteres extraños
-     return palabra.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    //normalizo cualquier palabra, quito espacios sobrantes, las pongo en miniscula,pongo las tildes como caracter y despues borro todos los caracteres extraños
+    return palabra.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
 }
 
 //calcula el total de las ventasPorCiudad
-function ventasPorCiudad (ventas, ciudad){
+function ventasPorCiudad(ventas, ciudad) {
     // Venta total de la ciudad que es igual al parametro
     let totalciudad = 0;
     for (const venta of ventas) {
 
         //normalizo la ciudad que entregue como parametro y normalizo la ciudad del objeto que voy a sacar, solo si es igual.
-        if(normalizar(ciudad) === normalizar(venta.ciudad)){
+        if (normalizar(ciudad) === normalizar(venta.ciudad)) {
 
             totalciudad = totalciudad + valorVenta(venta)
         }
@@ -91,48 +91,48 @@ function ventasPorCiudad (ventas, ciudad){
 }
 
 //calcular con metodos totalVendidoM
-function totalVendidoM (ventas){
+function totalVendidoM(ventas) {
     return ventas.reduce((acumulador, actual) => {
         return acumulador += valorVenta(actual)
-     }, 0 )
+    }, 0)
 }
 
 //unidadesVendidasM
-function unidadesVendidasM (ventas){
+function unidadesVendidasM(ventas) {
     return ventas.reduce((acumulador, actual) => {
-       return acumulador += actual.cantidad
+        return acumulador += actual.cantidad
     }, 0)
 }
 
 //ventasPorCiudadM
-function ventasPorCiudadM (ventas,ciudad){
+function ventasPorCiudadM(ventas, ciudad) {
     return ventas
-    .filter((venta) => normalizar(venta.ciudad) === normalizar(ciudad))
-    .reduce((acumulador,actual) => acumulador += valorVenta(actual), 0)
+        .filter((venta) => normalizar(venta.ciudad) === normalizar(ciudad))
+        .reduce((acumulador, actual) => acumulador += valorVenta(actual), 0)
 }
 
 //totalVentasPorCiudad
-function totalPorCiudad (ventas){
-    
-    const totales = ventas.reduce((acumulador,venta) => {
+function totalPorCiudad(ventas) {
+
+    const totales = ventas.reduce((acumulador, venta) => {
         const ciudades = normalizar(venta.ciudad)
 
-        if( acumulador[ciudades] === undefined){
+        if (acumulador[ciudades] === undefined) {
             acumulador[ciudades] = 0
         }
         acumulador[ciudades] += valorVenta(venta)
-        return acumulador 
+        return acumulador
     }, {})
     return totales
 }
 
 //unidadesPorProducto
-function unidadesPorProducto (ventas){
+function unidadesPorProducto(ventas) {
 
-    const UnidadesProducto = ventas.reduce((acumulador,venta) => {
+    const UnidadesProducto = ventas.reduce((acumulador, venta) => {
         const producto = normalizar(venta.producto)
 
-        if(acumulador[producto] === undefined){
+        if (acumulador[producto] === undefined) {
             acumulador[producto] = 0
         }
 
@@ -145,10 +145,10 @@ function unidadesPorProducto (ventas){
 }
 
 //topProductosPorValor
-function topProductosPorValor (ventas, k){
-    const valorProductos = ventas.reduce((acumulador,venta) => {
+function topProductosPorValor(ventas, k) {
+    const valorProductos = ventas.reduce((acumulador, venta) => {
         const producto = normalizar(venta.producto)
-        if(acumulador[producto] === undefined){
+        if (acumulador[producto] === undefined) {
             acumulador[producto] = 0;
         }
         acumulador[producto] += valorVenta(venta)
@@ -156,20 +156,20 @@ function topProductosPorValor (ventas, k){
     }, {})
 
     const ordenarProductos = Object.entries((valorProductos))
-    ordenarProductos.sort((a,b) => {
+    ordenarProductos.sort((a, b) => {
         return b[1] - a[1]
     })
 
     //se mostrara en pantalla el ranking de los productos que el cliente escoja
     //(ventas,3) se mostrara el top 3 de productos
-   const productosOrdenados = ordenarProductos.slice(0,k)
+    const productosOrdenados = ordenarProductos.slice(0, k)
     return productosOrdenados
-    
+
 }
 
 //funcion para transformar los numeros de la tabla ventasPorCiudad en region colombia y separe con .
 //y que me agrege una propiedad (clave) adelante de cada ciudad y cada valor
-function valoresCiudadFormateado (ventas) {
+function valoresCiudadFormateado(ventas) {
 
     //guardo el objeto que me da totalPorCiudad con todas las ciudades y sus valores
     const objetoCiudades = totalPorCiudad(ventas)
@@ -180,42 +180,44 @@ function valoresCiudadFormateado (ventas) {
 
         //retorna un objeto por cada vuelta con la propiedad ciudad para la posicion[0] de mis mini objetos.
         //y con la propiedad totalvendido para la posicion[1] de mis mini objetos y le agrega el locale para separar los numeros segun la region (colombia)
-        return {ciudad : actual[0], totalvendido : actual[1].toLocaleString("es-CO")}})
+        return { ciudad: actual[0], totalvendido: actual[1].toLocaleString("es-CO") }
+    })
 
-        //fuera de la arrow function me retorna valorFormateado, a mi funcion grande valoresCiudadFormateado 
-        return valorFormateado
-    }
+    //fuera de la arrow function me retorna valorFormateado, a mi funcion grande valoresCiudadFormateado 
+    return valorFormateado
+}
 
-    //funcion para transformar los numeros de la tabla ventas topProductosPorValor en region colombia y separe con .
-    //y que me agrege una propiedad (clave) adelante de cada producto y cada valor
-    function valoresProductosFormateados(ventas,k){
+//funcion para transformar los numeros de la tabla ventas topProductosPorValor en region colombia y separe con .
+//y que me agrege una propiedad (clave) adelante de cada producto y cada valor
+function valoresProductosFormateados(ventas, k) {
 
-        const objetoProductosValor = topProductosPorValor(ventas,k)
+    const objetoProductosValor = topProductosPorValor(ventas, k)
 
-        const valorFormateado = objetoProductosValor.map((actual) => {
-            return {productos : actual[0], totalvendido : actual[1].toLocaleString("es-CO")} })
-            return valorFormateado
-    }
+    const valorFormateado = objetoProductosValor.map((actual) => {
+        return { productos: actual[0], totalvendido: actual[1].toLocaleString("es-CO") }
+    })
+    return valorFormateado
+}
 
-    //VentasDelDia
-    function ventasDelDia (ventas, fecha) {
-       const fechasIguales = ventas.filter((actual) => {
-            if(fecha === actual.fecha){
-                return actual
-            }
-        })
-        return fechasIguales
-    }
+//VentasDelDia
+function ventasDelDia(ventas, fecha) {
+    const fechasIguales = ventas.filter((actual) => {
+        if (fecha === actual.fecha) {
+            return actual
+        }
+    })
+    return fechasIguales
+}
 
-    //primeraVenta funcion de complejidad costante
-    function primeraVenta (ventas, contador){
+//primeraVenta funcion de complejidad costante
+function primeraVenta(ventas, contador) {
     const primera = ventas[0]
     contador.visitas++
     return primera
-    }
+}
 
-    //funcion que calcula los clientes recurrentes
-    function clientesRecurrentes(ventas) {
+//funcion que calcula los clientes recurrentes
+function clientesRecurrentes(ventas) {
     const recurrentes = [];
 
     for (let i = 0; i < ventas.length; i++) {
@@ -236,37 +238,37 @@ function valoresCiudadFormateado (ventas) {
 
 
 //funcion totalCiudadCadena 
-function totalCiudadCadena (ventas,ciudad){
+function totalCiudadCadena(ventas, ciudad) {
     const ciudadBuscadaNorm = normalizar(ciudad)
     const ciudadesArreglo = ventas.map((venta) => {
         const ciudadesNormalizadas = normalizar(venta.ciudad)
         return {
             ...venta,
-            ciudad : ciudadesNormalizadas
+            ciudad: ciudadesNormalizadas
         }
     })
-    const ciudadFiltrada = ciudadesArreglo.filter((venta) =>{
+    const ciudadFiltrada = ciudadesArreglo.filter((venta) => {
         return venta.ciudad === ciudadBuscadaNorm
     })
-    
+
     const valorDeVenta = ciudadFiltrada.map((venta) => {
         return valorVenta(venta)
     })
-    
-    const totalVentas = valorDeVenta.reduce((acumulador,venta) =>{
+
+    const totalVentas = valorDeVenta.reduce((acumulador, venta) => {
         return acumulador += venta
-    },0)
+    }, 0)
     return totalVentas
 }
 //console.log("medellin:", totalCiudadCadena(ventas,"medellin"));
 
 //totalCiudadPorUnaPasada
-function totalCiudadUnaPasada(ventas, ciudad){
+function totalCiudadUnaPasada(ventas, ciudad) {
     let acumulador = 0
     const ciudadNormalizada = normalizar(ciudad)
     for (const venta of ventas) {
         const ciudadNorm = normalizar(venta.ciudad)
-        if(ciudadNorm === ciudadNormalizada){
+        if (ciudadNorm === ciudadNormalizada) {
             const ventaValor = valorVenta(venta)
             acumulador += ventaValor
         }
@@ -277,13 +279,13 @@ function totalCiudadUnaPasada(ventas, ciudad){
 //console.log("medellin", totalCiudadUnaPasada(ventas,"medellin"));
 
 //funcion clientesRecurrentesSet
-function clientesRecurrentesSet (ventas){
+function clientesRecurrentesSet(ventas) {
     const vistos = new Set()
     const recurrentes = new Set()
 
-    for(const venta of ventas){
+    for (const venta of ventas) {
         const clientes = venta.cliente
-        if (vistos.has(clientes)){
+        if (vistos.has(clientes)) {
             recurrentes.add(clientes)
         }
         vistos.add(clientes)
@@ -293,15 +295,16 @@ function clientesRecurrentesSet (ventas){
 }
 //console.log(clientesRecurrentesSet(ventas));
 
+
 //funcion comprasPorCliente
-function comprasPorCliente (ventas){
+function comprasPorCliente(ventas) {
     const compras = new Map()
 
-    for(const venta of ventas){
+    for (const venta of ventas) {
         const cliente = venta.cliente
-        if(compras.has(cliente)){
+        if (compras.has(cliente)) {
             const cantidad = compras.get(cliente)
-            compras.set(cliente, cantidad + 1 )
+            compras.set(cliente, cantidad + 1)
         }
         else {
             compras.set(cliente, 1)
@@ -311,13 +314,14 @@ function comprasPorCliente (ventas){
 }
 //console.log(comprasPorCliente(ventas));
 
+
 //funcion clientesRecurrentesMap
-function clientesRecurrentesMap (ventas){
+function clientesRecurrentesMap(ventas) {
     const compras = comprasPorCliente(ventas)
     const recurrentes = []
 
-    for(const [cliente,cantidad] of compras){
-        if(cantidad >= 2){
+    for (const [cliente, cantidad] of compras) {
+        if (cantidad >= 2) {
             recurrentes.push(cliente)
         }
     }
@@ -327,13 +331,13 @@ function clientesRecurrentesMap (ventas){
 
 
 //funcion comboRegalo(catalogo,valor) 
-function comboRegalo(catalogo,valor){
-    for(let i = 0; i < catalogo.length; i++){
-        for(let j = i + 1; j <catalogo.length; j++){
+function comboRegalo(catalogo, valor) {
+    for (let i = 0; i < catalogo.length; i++) {
+        for (let j = i + 1; j < catalogo.length; j++) {
             const suma = catalogo[i].precio + catalogo[j].precio
-            if( suma === valor){
+            if (suma === valor) {
                 return [
-                    catalogo[i], catalogo[j], {total : suma}
+                    catalogo[i], catalogo[j], { total: suma }
                 ]
             }
         }
@@ -412,29 +416,116 @@ function productoEstrellaPorCiudad(ventas) {
 
 
 //funcion primerClienteUnico(ventas)
-function primerClienteUnico(ventas){
+function primerClienteUnico(ventas) {
     const conteos = new Map()
 
-    for(const venta of ventas){
+    for (const venta of ventas) {
         const cliente = venta.cliente
 
-        if(conteos.has(cliente)){
+        if (conteos.has(cliente)) {
             const cantidad = conteos.get(cliente)
             conteos.set(cliente, cantidad + 1)
         }
-        else{
-            conteos.set(cliente,1)
+        else {
+            conteos.set(cliente, 1)
         }
     }
-    for(const [cliente] of conteos){
+    for (const [cliente] of conteos) {
         const recurrencia = conteos.get(cliente)
 
-        if(recurrencia === 1) return cliente
+        if (recurrencia === 1) return cliente
     }
     return null
 }
+//console.log(primerClienteUnico(ventas))
+//console.log(primerClienteUnico([]))
 
-console.log(primerClienteUnico(ventas))
-console.log(primerClienteUnico([]))
 
-module.exports = {valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticketPromedio, ventasPorCiudad, normalizar,totalVendidoM, unidadesVendidasM, ventasPorCiudadM, totalPorCiudad, unidadesPorProducto, topProductosPorValor, valoresCiudadFormateado, valoresProductosFormateados, ventasDelDia,primeraVenta, clientesRecurrentes, totalCiudadCadena, totalCiudadUnaPasada, clientesRecurrentesSet, clientesRecurrentesMap, productoEstrellaPorCiudad,primerClienteUnico}
+//funcion mejorSemanaBruta
+function mejorSemanaBruta(dias, k) {
+    if (k > dias.length || k <= 0) return null
+
+    //cree dos variables para guardar los dos mejores resultados, -infinity es para que cualquier valor que sea positivo me quede como el maxtotal.
+    let maxTotal = -Infinity
+    let mejorInicioSemana = 0
+
+    for (let i = 0; i <= dias.length - k; i++) {
+        let suma = 0
+        for (let j = i; j < i + k; j++) {
+            suma += dias[j]
+        }
+        if (suma > maxTotal) {
+            maxTotal = suma
+            mejorInicioSemana = i
+        }
+    }
+    return {
+        totalMejorSemana: maxTotal,
+        inicioMejorSemana: mejorInicioSemana + 1
+    }
+}
+//console.log(mejorSemanaBruta(ventasDiarias, 7))
+
+
+//funcion mejorSemana
+function mejorSemana(dias, k) {
+    if (k > dias.length || k <= 0) return null
+    let sumaVentana = 0
+
+    for (let i = 0; i < k; i++) {
+        sumaVentana += dias[i]
+    }
+    let maxTotal = sumaVentana
+    let mejorInicioSemana = 0
+
+    for (let j = k; j < dias.length; j++) {
+        sumaVentana -= dias[j - k]
+        sumaVentana += dias[j]
+
+        if (sumaVentana > maxTotal) {
+            maxTotal = sumaVentana
+            mejorInicioSemana = j - k + 1
+        }
+    }
+    return {
+        totalMejorSemana: maxTotal,
+        inicioMejorSemana: mejorInicioSemana + 1
+    }
+}
+//console.log(mejorSemana(ventasDiarias, 7))
+
+
+//funcion ParMasCercano 
+function parMasCercano(precios, preosupuesto) {
+    const ordenados = [...precios].sort((a, b) => a.precio - b.precio);
+    let izquierda = 0
+    let derecha = ordenados.length - 1
+
+    let mejorSuma = -Infinity
+    let mejorPar = null
+
+    while (izquierda < derecha) {
+        const suma = ordenados[izquierda].precio + ordenados[derecha].precio
+        if (suma > preosupuesto) {
+            derecha--
+        }
+        else {
+            if (suma > mejorSuma) {
+                mejorSuma = suma
+                mejorPar = [ordenados[izquierda], ordenados[derecha]]
+            }
+            izquierda++
+        }
+    }
+    if (mejorPar === null) {
+        return null;
+    }
+    return { mejorPar, mejorSuma }
+
+}
+//console.log(parMasCercano(catalogo, 100000));
+
+
+
+
+module.exports = { valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticketPromedio, ventasPorCiudad, normalizar, totalVendidoM, unidadesVendidasM, ventasPorCiudadM, totalPorCiudad, unidadesPorProducto, topProductosPorValor, valoresCiudadFormateado, valoresProductosFormateados, ventasDelDia, primeraVenta, clientesRecurrentes, totalCiudadCadena, totalCiudadUnaPasada, clientesRecurrentesSet, clientesRecurrentesMap, productoEstrellaPorCiudad, primerClienteUnico, mejorSemanaBruta, mejorSemana, parMasCercano }
