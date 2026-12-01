@@ -53,7 +53,7 @@ function generarVentas (n){
         //molde de objeto como se crearan todas las ventas
         const objetoVentas = {
             id : i+1,
-            cliente : clienteAleatorio,
+            cliente : "C" + clienteAleatorio,
             fecha : fechaTexto,
             producto : productos[posicion],
             ciudad : ciudades[posicionCiudad],
@@ -65,4 +65,5 @@ function generarVentas (n){
     }
     return ventasGeneradas
 }
+console.log(generarVentas(10))
  module.exports = {generarVentas}

@@ -117,14 +117,16 @@ function totalPorCiudad(ventas) {
     const totales = ventas.reduce((acumulador, venta) => {
         const ciudades = normalizar(venta.ciudad)
 
-        if (acumulador[ciudades] === undefined) {
-            acumulador[ciudades] = 0
+        if (acumulador [ciudades] === undefined) {
+            acumulador [ciudades] = 0
         }
         acumulador[ciudades] += valorVenta(venta)
         return acumulador
     }, {})
     return totales
 }
+//console.log(totalPorCiudad(ventas));
+
 
 //unidadesPorProducto
 function unidadesPorProducto(ventas) {

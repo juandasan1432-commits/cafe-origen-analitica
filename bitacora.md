@@ -667,3 +667,59 @@ En este reto aprendí a utilizar la ventana deslizante para reutilizar resultado
 También aprendí a trabajar con dos punteros sobre arreglos ordenados, moviéndolos según el presupuesto para encontrar una combinación válida y cercana al límite.
 
 Comprobé los resultados con pruebas reales, comparé tiempos de ejecución, todas las pruebas estan en verificar.js
+
+
+## MiniReto 12 — Analítica Café Origen v1.0
+
+### 1. Reporte final
+
+En este MiniReto actualicé `reporte.js` utilizando las funciones que ya había desarrollado en los retos anteriores.
+
+Conservé los cálculos del reporte original y agregué clientes recurrentes con `Set`, producto estrella por ciudad, combo de regalo, cliente para cupón y mejor semana.
+
+Para el combo utilicé `parMasCercano()` con un presupuesto de $87.000 y para la mejor semana utilicé `mejorSemana()` con los datos de `ventasDiarias`.
+
+No necesité volver a programar los algoritmos, solamente importarlos y llamarlos desde el reporte.
+
+### 2. Ventas generadas desde la terminal
+
+Utilicé `process.argv[2]` para recibir la cantidad de ventas que ingreso por la terminal.
+
+Como ese argumento llega en formato `string`, utilicé `Number()` para convertirlo en número y pasarlo a `generarVentas()`.
+
+Si no ingreso ningún argumento, el programa trabaja con las 12 ventas originales. Si ingreso una cantidad, reemplazo el arreglo `ventas` por las ventas generadas.
+
+También organicé los identificadores de los clientes recurrentes de menor a mayor utilizando `sort()`.
+
+### 3. Organización del proyecto
+
+Separé las pruebas de errores del reporte principal y las pasé a `verificar.js`.
+
+Dejé `reporte.js` encargado de mostrar los análisis, mientras que `analitica.js` conserva las funciones del motor.
+
+Actualicé `RENDIMIENTO.md` con las complejidades y mediciones de las versiones, y `README.md` con la descripción, estructura, comandos y preguntas que responde el proyecto.
+
+### 4. Resumen de los 12 MiniRetos
+
+| MiniReto | Qué desarrollé | Qué utilicé |
+|---|---|---|
+| 1 | Revisé las 12 ventas y sus propiedades. | Arreglos, objetos y casos borde. |
+| 2 | Calculé totales, unidades y promedios. | Ciclos y acumuladores. |
+| 3 | Agrupé ventas y creé rankings. | `map`, `filter`, `reduce`, `sort` y `slice`. |
+| 4 | Construí el primer reporte. | Funciones y resultados por consola. |
+| 5 | Generé ventas y conté operaciones. | Ciclos, contadores y mediciones. |
+| 6 | Busqué clientes recurrentes. | Fuerza bruta y ciclos anidados. |
+| 7 | Comparé dos formas de recorrer los datos. | Métodos encadenados y un solo recorrido. |
+| 8 | Analicé el rendimiento del motor. | Complejidad temporal y espacial. |
+| 9 | Optimicé los clientes recurrentes. | `Set` y `Map`. |
+| 10 | Busqué combos, productos estrella y clientes únicos. | `Map` y conteos. |
+| 11 | Calculé la mejor semana y parejas por presupuesto. | Ventana deslizante y dos punteros. |
+| 12 | Integré el reporte final. | Funciones optimizadas y `process.argv`. |
+
+### 5. Lo que aprendí
+
+En este reto aprendí a recibir argumentos desde la terminal utilizando `process.argv` y a trabajar con diferentes cantidades de ventas sin modificar todas las llamadas del reporte.
+
+También entendí la importancia de reutilizar las funciones que ya construí, mantener las pruebas separadas y comparar el rendimiento antes de elegir un algoritmo.
+
+Durante estos 12 MiniRetos pasé de trabajar con un arreglo pequeño a construir un motor que puede analizar cantidades grandes de ventas utilizando diferentes estrategias de programación.

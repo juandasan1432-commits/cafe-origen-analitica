@@ -91,16 +91,8 @@ Ordené las funciones según cuánto crece su trabajo y cuánta memoria adiciona
 
 **Resultado esperado:** Reducir las comparaciones y conseguir una solución más eficiente, idealmente O(n) en tiempo, utilizando estructuras de búsqueda rápida como `Set`.
 
-Esta mejora queda propuesta para el MiniReto 9; todavía no la implemento.
 
-## 5. Revisión de un compañero
-
-Esta sección se completa cuando un compañero revise el informe. Debo escribir su observación real y cómo la respondí en la bitácora, sin inventar una revisión.
-
-- **Observación recibida:** Por completar después de la revisión.
-- **Mi respuesta:** Por completar después de la revisión.
-
-## 6. Cómo comprobar las pruebas
+## 5. Cómo comprobar las pruebas
 
 Las funciones principales están en `src/analitica.js`, las versiones instrumentadas en `src/instrumentadas.js` y el generador en `src/generador.js`.
 

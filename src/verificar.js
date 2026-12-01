@@ -76,6 +76,39 @@ console.log(funcionesAnalitica.parMasCercano(catalogo, 100000));
 console.log(funcionesAnalitica.parMasCercano(catalogo, 140000));
 console.log(funcionesAnalitica.parMasCercano(catalogo, 40000));
 
+// ---------------------------------  Errores reportados --------------------------------------
+//ERROR 1, Bogota aparecia dos veces
+const ciudadesPruebas = {
+    Bogotá : 10000,
+    BOGOTÁ : 20000
+}
+console.log("")
+console.log(" ERRORES REPORTADOS")
+console.log(ciudadesPruebas)
+
+const ciudadesNormalizadas = {
+    [funcionesAnalitica.normalizar(" Bogota ")]: 10000
+}
+ciudadesNormalizadas[funcionesAnalitica.normalizar(" BoGOTA")] += 20000
+console.log("");
+console.log(" SOLUCION ERROR 1");
+console.log(ciudadesNormalizadas);
+console.log(" ")
+
+//ERROR 2, DIA SIN VENTAS TICKETPROMEDIO IGUAL A NaN
+const totalDia = 0
+const cantidadVentas = 0
+const promedio = totalDia/cantidadVentas
+console.log(" ERROR 2");
+console.log(promedio);
+console.log(" ");
+
+
+//SOLUCION ERROR 2
+console.log("SOLUCION ERROR 2");
+const Promedio = funcionesAnalitica.ventasDelDia(ventas, "2026-09-10")
+console.log(funcionesAnalitica.ticketPromedio(Promedio));
+
 
 
 

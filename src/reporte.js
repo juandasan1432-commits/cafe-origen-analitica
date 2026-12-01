@@ -1,5 +1,14 @@
-const {ventas} = require("./datos")
-const functionesAnalitica = require("./analitica")
+let { ventas, ventasDiarias } = require("./datos");
+const functionesAnalitica = require("./analitica");
+const { catalogo } = require("./catalogo");
+const { generarVentas } = require("./generador");
+
+console.time("Reporte v1.0")
+const cantidad = process.argv[2]
+
+if(cantidad !== undefined) {
+    ventas = generarVentas(Number(cantidad))
+}
 
 // ------------------------------------------ RESUMEN GENERAL --------------------------------------------
 console.log(" RESUMEN GENERAL ")
@@ -38,37 +47,35 @@ console.log(" Total vendido en esta fecha fue:", functionesAnalitica.totalVendid
 console.log(" Total de unidades vendidas en esta fecha fue:", functionesAnalitica.unidadesVendidasM(diaSinVenta));
 console.log(" ");
 
-// ---------------------------------  Errores reportados --------------------------------------
-//ERROR 1, Bogota aparecia dos veces
-const ciudadesPruebas = {
-    Bogotá : 10000,
-    BOGOTÁ : 20000
-}
-console.log(" ERRORES REPORTADOS")
-console.log(ciudadesPruebas)
 
-const ciudadesNormalizadas = {
-    [functionesAnalitica.normalizar(" Bogota ")]: 10000
-}
-ciudadesNormalizadas[functionesAnalitica.normalizar(" BoGOTA")] += 20000
-console.log("");
-console.log(" SOLUCION ERROR 1");
-console.log(ciudadesNormalizadas);
-console.log(" ")
-
-//ERROR 2, DIA SIN VENTAS TICKETPROMEDIO IGUAL A NaN
-const totalDia = 0
-const cantidadVentas = 0
-const promedio = totalDia/cantidadVentas
-console.log(" ERROR 2");
-console.log(promedio);
+// --------------- CLIENTES RECURRENTES --------------
+console.log(" CLIENTES RECURRENTES ");
+console.log(functionesAnalitica.clientesRecurrentesSet(ventas).sort((a,b) => Number(a.slice(1) - Number(b.slice(1))))) ;
 console.log(" ");
 
 
-//SOLUCION ERROR 2
-console.log("SOLUCION ERROR 2");
-const Promedio = functionesAnalitica.ventasDelDia(ventas, "2026-09-10")
-console.log(functionesAnalitica.ticketPromedio(Promedio));
+// --------------- PRODUCTO ESTRELLA POR CIUDAD ------------
+console.log(" PRODUCTO ESTRELLA POR CIUDAD ");
+console.table(functionesAnalitica.productoEstrellaPorCiudad(ventas));
+console.log(" ");
 
 
+// ----------------- COMBO REGALO SUGERIDO -----------------
+console.log(" COMBO REGALO SUGERIDO ");
+console.log(functionesAnalitica.parMasCercano(catalogo, 87000));
+console.log(" ");
+
+
+// ---------------- CLIENTE PARA CUPON -----------------
+console.log(" CLIENTE PARA CUPON ");
+console.log(functionesAnalitica.primerClienteUnico(ventas));
+console.log(" ");
+
+
+// ------------------- MEJOR SEMANA ------------------
+console.log(" MEJOR SEMANA ");
+console.log(functionesAnalitica.mejorSemana(ventasDiarias, 7));
+console.log(" ");
+
+console.timeEnd("Reporte v1.0")
 
